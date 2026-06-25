@@ -2,22 +2,15 @@
 
 namespace YourVendor\FilamentBlog\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Inertia\Inertia;
-use Inertia\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use YourVendor\FilamentBlog\Services\CategoryService;
 use YourVendor\FilamentBlog\Services\PostService;
 use YourVendor\FilamentBlog\Services\TagService;
 use YourVendor\FilamentBlog\Settings\BlogSettings;
 
-/**
- * Inertia (web) controller — read-only frontend for the blog.
- *
- * All actions pass data to Vue/React components located in
- * resources/js/Pages/Blog/.
- */
 class BlogController extends Controller
 {
     public function __construct(
@@ -26,10 +19,6 @@ class BlogController extends Controller
         protected CategoryService $categories,
         protected BlogSettings    $settings,
     ) {}
-
-    // -------------------------------------------------------------------------
-    // Shared props injected into every blog page
-    // -------------------------------------------------------------------------
 
     protected function sharedProps(): array
     {
@@ -43,37 +32,24 @@ class BlogController extends Controller
         ];
     }
 
-    // -------------------------------------------------------------------------
-    // Routes
-    // -------------------------------------------------------------------------
-
-    /**
-     * GET /blog
-     * List all published posts with optional filters.
-     */
-    public function index(Request $request): Response
+    public function index(Request $request): View
     {
-        $posts = $this->posts->paginate($request->only([
-            'category', 'tag', 'search', 'per_page',
-        ]));
+        $filters = $request->only(['category', 'tag', 'search', 'per_page']);
+        $posts   = $this->posts->paginate($filters);
 
-        return Inertia::render('Blog/Index', array_merge($this->sharedProps(), [
+        return view('filament-blog::blog.index', array_merge($this->sharedProps(), [
             'posts'      => $posts,
             'categories' => $this->settings->categories_enabled
                 ? $this->categories->all(withPostsCount: true)
-                : [],
+                : collect(),
             'tags'       => $this->settings->tags_enabled
                 ? $this->tags->popular(20)
-                : [],
+                : collect(),
             'filters'    => $request->only(['category', 'tag', 'search']),
         ]));
     }
 
-    /**
-     * GET /blog/{slug}
-     * Show a single post.
-     */
-    public function show(string $slug): Response
+    public function show(string $slug): View
     {
         $post = $this->posts->findBySlug($slug);
 
@@ -81,17 +57,13 @@ class BlogController extends Controller
             throw new NotFoundHttpException('Post not found.');
         }
 
-        return Inertia::render('Blog/Show', array_merge($this->sharedProps(), [
+        return view('filament-blog::blog.show', array_merge($this->sharedProps(), [
             'post'    => $post,
             'related' => $this->posts->latest(3),
         ]));
     }
 
-    /**
-     * GET /blog/category/{slug}
-     * List posts filtered by category.
-     */
-    public function category(Request $request, string $slug): Response
+    public function category(Request $request, string $slug): View
     {
         if (!$this->settings->categories_enabled) {
             throw new NotFoundHttpException();
@@ -108,7 +80,7 @@ class BlogController extends Controller
             ['category' => $slug],
         ));
 
-        return Inertia::render('Blog/Category', array_merge($this->sharedProps(), [
+        return view('filament-blog::blog.category', array_merge($this->sharedProps(), [
             'category'   => $category,
             'posts'      => $posts,
             'categories' => $this->categories->all(withPostsCount: true),
@@ -116,11 +88,7 @@ class BlogController extends Controller
         ]));
     }
 
-    /**
-     * GET /blog/tag/{slug}
-     * List posts filtered by tag.
-     */
-    public function tag(Request $request, string $slug): Response
+    public function tag(Request $request, string $slug): View
     {
         if (!$this->settings->tags_enabled) {
             throw new NotFoundHttpException();
@@ -137,7 +105,7 @@ class BlogController extends Controller
             ['tag' => $slug],
         ));
 
-        return Inertia::render('Blog/Tag', array_merge($this->sharedProps(), [
+        return view('filament-blog::blog.tag', array_merge($this->sharedProps(), [
             'tag'        => $tag,
             'posts'      => $posts,
             'categories' => $this->categories->all(withPostsCount: true),
