@@ -1,11 +1,11 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Http\Controllers\Api;
+namespace Men32z\FilamentBlog\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Controller;
-use YourVendor\FilamentBlog\Services\CategoryService;
-use YourVendor\FilamentBlog\Settings\BlogSettings;
+use Men32z\FilamentBlog\Services\CategoryService;
+use Men32z\FilamentBlog\Settings\BlogSettings;
 
 /**
  * REST API controller for blog categories (read-only).

@@ -18,7 +18,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Blog Web (Inertia) Settings
+    | Blog Web (Blade) Settings
     |--------------------------------------------------------------------------
     */
 
@@ -26,6 +26,8 @@ return [
         'enabled'    => true,
         'prefix'     => 'blog',
         'middleware' => ['web'],
+        // Blade layout the pages extend. It must @yield('title'), @yield('styles') and @yield('content').
+        'layout'     => 'layouts.main',
     ],
 
     /*

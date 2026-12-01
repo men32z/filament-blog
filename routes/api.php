@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use YourVendor\FilamentBlog\Http\Controllers\Api\CategoryController;
-use YourVendor\FilamentBlog\Http\Controllers\Api\PostController;
-use YourVendor\FilamentBlog\Http\Controllers\Api\TagController;
-use YourVendor\FilamentBlog\Http\Middleware\BlogApiEnabled;
+use Men32z\FilamentBlog\Http\Controllers\Api\CategoryController;
+use Men32z\FilamentBlog\Http\Controllers\Api\PostController;
+use Men32z\FilamentBlog\Http\Controllers\Api\TagController;
+use Men32z\FilamentBlog\Http\Middleware\BlogApiEnabled;
 
 /*
 |--------------------------------------------------------------------------

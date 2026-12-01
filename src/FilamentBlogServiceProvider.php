@@ -1,13 +1,13 @@
 <?php
 
-namespace YourVendor\FilamentBlog;
+namespace Men32z\FilamentBlog;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Route;
-use YourVendor\FilamentBlog\Commands\InstallCommand;
-use YourVendor\FilamentBlog\Commands\MakeModelsCommand;
-use YourVendor\FilamentBlog\Commands\MakeMigrationsCommand;
-use YourVendor\FilamentBlog\Commands\MakeFilamentResourcesCommand;
+use Men32z\FilamentBlog\Commands\InstallCommand;
+use Men32z\FilamentBlog\Commands\MakeModelsCommand;
+use Men32z\FilamentBlog\Commands\MakeMigrationsCommand;
+use Men32z\FilamentBlog\Commands\MakeFilamentResourcesCommand;
 
 class FilamentBlogServiceProvider extends ServiceProvider
 {
@@ -42,12 +42,6 @@ class FilamentBlogServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../resources/views' => resource_path('views/vendor/filament-blog'),
             ], 'filament-blog-views');
-
-            // Inertia Pages
-            $this->publishes([
-                __DIR__ . '/../resources/js' => resource_path('js'),
-            ], 'filament-blog-pages');
-
             // Stubs
             $this->publishes([
                 __DIR__ . '/../stubs' => base_path('stubs/filament-blog'),

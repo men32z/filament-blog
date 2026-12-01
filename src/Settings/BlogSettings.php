@@ -1,6 +1,6 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Settings;
+namespace Men32z\FilamentBlog\Settings;
 
 use Spatie\LaravelSettings\Settings;
 
@@ -59,7 +59,7 @@ class BlogSettings extends Settings
     // SEO / Meta
     // -------------------------------------------------------------------------
 
-    /** Blog title shown in <title> tags and the Inertia head component. */
+    /** Blog title shown in <title> tags and the page header. */
     public string $blog_title = 'Blog';
 
     /** Short blog description used in meta tags. */

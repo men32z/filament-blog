@@ -1,11 +1,11 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Http\Middleware;
+namespace Men32z\FilamentBlog\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use YourVendor\FilamentBlog\Settings\BlogSettings;
+use Men32z\FilamentBlog\Settings\BlogSettings;
 
 /**
  * Middleware that rejects API requests when the blog API has been disabled

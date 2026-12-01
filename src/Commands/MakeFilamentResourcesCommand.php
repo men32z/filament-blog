@@ -1,6 +1,6 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Commands;
+namespace Men32z\FilamentBlog\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -39,7 +39,7 @@ class MakeFilamentResourcesCommand extends Command
         $this->line('  ])');
         $this->newLine();
         $this->comment('Also add BlogSettings to your config/settings.php discovered_settings array:');
-        $this->line("  \\YourVendor\\FilamentBlog\\Settings\\BlogSettings::class,");
+        $this->line("  \\Men32z\\FilamentBlog\\Settings\\BlogSettings::class,");
 
         return self::SUCCESS;
     }

@@ -1,14 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use YourVendor\FilamentBlog\Http\Controllers\BlogController;
+use Men32z\FilamentBlog\Http\Controllers\BlogController;
 
 /*
 |--------------------------------------------------------------------------
-| Blog Web Routes (Inertia)
+| Blog Web Routes (Blade)
 |--------------------------------------------------------------------------
 | Prefix:  /blog  (configurable in config/filament-blog.php)
-| All routes render Inertia pages under resources/js/Pages/Blog/.
+| All routes render the Blade views in resources/views/blog, inside config('filament-blog.web.layout').
 */
 
 Route::get('/',                    [BlogController::class, 'index'])->name('index');

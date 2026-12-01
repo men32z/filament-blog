@@ -1,15 +1,15 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Http\Controllers;
+namespace Men32z\FilamentBlog\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use YourVendor\FilamentBlog\Services\CategoryService;
-use YourVendor\FilamentBlog\Services\PostService;
-use YourVendor\FilamentBlog\Services\TagService;
-use YourVendor\FilamentBlog\Settings\BlogSettings;
+use Men32z\FilamentBlog\Services\CategoryService;
+use Men32z\FilamentBlog\Services\PostService;
+use Men32z\FilamentBlog\Services\TagService;
+use Men32z\FilamentBlog\Settings\BlogSettings;
 
 class BlogController extends Controller
 {
@@ -59,7 +59,7 @@ class BlogController extends Controller
 
         return view('filament-blog::blog.show', array_merge($this->sharedProps(), [
             'post'    => $post,
-            'related' => $this->posts->latest(3),
+            'related' => $this->posts->latest(4)->except($post->id)->take(3),
         ]));
     }
 

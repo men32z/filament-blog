@@ -1,6 +1,6 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Commands;
+namespace Men32z\FilamentBlog\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;

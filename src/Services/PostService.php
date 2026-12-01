@@ -1,16 +1,16 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Services;
+namespace Men32z\FilamentBlog\Services;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
-use YourVendor\FilamentBlog\Settings\BlogSettings;
+use Men32z\FilamentBlog\Settings\BlogSettings;
 
 /**
  * PostService
  *
- * Read-only service used by both the API controllers and Inertia controllers
+ * Read-only service used by both the API and the Blade (web) controllers
  * to query published blog posts. All writes happen through Filament resources.
  */
 class PostService
@@ -43,7 +43,7 @@ class PostService
 
         $query = $this->model()::query()
             ->published()
-            ->with(['category', 'tags', 'author'])
+            ->with(['category', 'tags', 'author:id,name'])
             ->orderByDesc('published_at');
 
         if (!empty($filters['category'])) {
@@ -73,7 +73,7 @@ class PostService
     {
         return $this->model()::query()
             ->published()
-            ->with(['category', 'tags', 'author'])
+            ->with(['category', 'tags', 'author:id,name'])
             ->where('slug', $slug)
             ->first();
     }

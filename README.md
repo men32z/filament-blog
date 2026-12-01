@@ -4,10 +4,10 @@ A simple but complete blog package for **Laravel 12+** with:
 
 - 🗄️  Database migrations for Posts, Categories, Tags
 - 🧩  Eloquent models with scopes & slugs (`spatie/laravel-sluggable`)
-- 🖥️  Filament 3 admin resources (PostResource, TagResource, CategoryResource)
+- 🖥️  Filament 4/5 admin resources (PostResource, TagResource, CategoryResource)
 - ⚙️  Filament settings page backed by `spatie/laravel-settings`
 - 🔌  Read-only REST API (`/api/blog/*`) served via service classes
-- 🌐  Inertia.js frontend pages (Vue 3) served via the same service classes
+- 🌐  Blade frontend pages (plain CSS, any layout) served via the same service classes
 - 🔒  API can be disabled from the Filament settings panel at runtime
 
 ---
@@ -18,10 +18,9 @@ A simple but complete blog package for **Laravel 12+** with:
 |---|---|
 | PHP | ^8.2 |
 | Laravel | ^12.0 |
-| Filament | ^3.3 |
+| Filament | ^4.0 \|\| ^5.0 |
 | spatie/laravel-settings | ^3.3 |
 | spatie/laravel-sluggable | ^3.6 |
-| Inertia.js (optional) | ^1.0 |
 
 ---
 
@@ -30,8 +29,12 @@ A simple but complete blog package for **Laravel 12+** with:
 ### 1 — Install via Composer
 
 ```bash
-composer require yourvendor/filament-blog
+composer config repositories.filament-blog vcs git@github.com:men32z/filament-blog.git
+composer require men32z/filament-blog:dev-master
 ```
+
+The repository is not on Packagist, so the server that deploys the app needs read
+access to it (an SSH deploy key, or a GitHub token in `auth.json`).
 
 ### 2 — Run the one-shot installer
 
@@ -42,7 +45,6 @@ php artisan filament-blog:install
 This single command:
 1. Publishes `config/filament-blog.php`
 2. Publishes migrations to `database/migrations/`
-3. Publishes Inertia Vue pages to `resources/js/Pages/Blog/` and components
 4. Runs `php artisan migrate`
 5. Scaffolds models into `app/Models/Blog/`
 6. Scaffolds Filament resources and settings page
@@ -163,7 +165,7 @@ the `discovered_settings` array:
 
 ```php
 'discovered_settings' => [
-    \YourVendor\FilamentBlog\Settings\BlogSettings::class,
+    \Men32z\FilamentBlog\Settings\BlogSettings::class,
 ],
 ```
 
@@ -207,30 +209,30 @@ with HTTP status `503`.
 
 ---
 
-## Inertia.js Frontend
+## Blade Frontend
 
-Pages are published to `resources/js/Pages/Blog/` and components to
-`resources/js/Components/Blog/`.
+Pages live in the package (`filament-blog::blog.*`) and extend the layout set in
+`config('filament-blog.web.layout')` (default `layouts.main`). The layout must
+`@yield('title')`, `@yield('styles')` and `@yield('content')`.
 
-| File | Route | Description |
+| View | Route | Description |
 |---|---|---|
-| `Blog/Index.vue` | `/blog` | Post listing with filters |
-| `Blog/Show.vue` | `/blog/{slug}` | Single post |
-| `Blog/Category.vue` | `/blog/category/{slug}` | Posts by category |
-| `Blog/Tag.vue` | `/blog/tag/{slug}` | Posts by tag |
+| `blog.index` | `/blog` | Post listing with search, categories and tags |
+| `blog.show` | `/blog/{slug}` | Single post |
+| `blog.category` | `/blog/category/{slug}` | Posts by category |
+| `blog.tag` | `/blog/tag/{slug}` | Posts by tag |
 
-### Shared props (passed to every page)
+The styles are plain CSS in `blog._styles` (no Tailwind needed). Brand colors come
+from two CSS variables your layout can define:
 
-```js
-blogTitle          // string
-blogDescription    // string
-categoriesEnabled  // boolean
-tagsEnabled        // boolean
-showAuthor         // boolean
-showPublishedDate  // boolean
+```css
+:root { --blog-primary: #1d3557; --blog-accent: #b8922e; }
 ```
 
+To change the markup, publish the views with `--tag=filament-blog-views`.
+
 All data is **read-only** on the frontend. Writes only happen through Filament.
+The API only exposes the author's `id` and `name`.
 
 ### Routes
 
@@ -257,9 +259,9 @@ filament-blog.api.categories.show  GET /api/blog/categories/{slug}
 The package exposes three read-only services that you can inject anywhere:
 
 ```php
-use YourVendor\FilamentBlog\Services\PostService;
-use YourVendor\FilamentBlog\Services\TagService;
-use YourVendor\FilamentBlog\Services\CategoryService;
+use Men32z\FilamentBlog\Services\PostService;
+use Men32z\FilamentBlog\Services\TagService;
+use Men32z\FilamentBlog\Services\CategoryService;
 ```
 
 ### PostService
@@ -294,7 +296,7 @@ $service->findBySlug('tutorials');
 
 ## Blog Settings
 
-Managed via `YourVendor\FilamentBlog\Settings\BlogSettings` and the Filament
+Managed via `Men32z\FilamentBlog\Settings\BlogSettings` and the Filament
 **Blog Settings** admin page.
 
 | Setting | Type | Default | Description |
@@ -313,7 +315,7 @@ Inject the settings class anywhere:
 
 ```php
 public function __construct(
-    protected \YourVendor\FilamentBlog\Settings\BlogSettings $settings
+    protected \Men32z\FilamentBlog\Settings\BlogSettings $settings
 ) {}
 
 // Usage
@@ -340,7 +342,7 @@ Extend the provided model and the package will use yours:
 ```php
 namespace App\Models\Blog;
 
-use YourVendor\FilamentBlog\Models\Post as BasePost;
+use Men32z\FilamentBlog\Models\Post as BasePost;
 
 class Post extends BasePost
 {
@@ -367,6 +369,7 @@ return [
         'enabled'    => true,
         'prefix'     => 'blog',
         'middleware' => ['web'],
+        'layout'     => 'layouts.main',
     ],
 
     'models' => [
@@ -399,9 +402,6 @@ php artisan vendor:publish --tag=filament-blog-migrations
 
 # Blade views (if used)
 php artisan vendor:publish --tag=filament-blog-views
-
-# Inertia pages & components
-php artisan vendor:publish --tag=filament-blog-pages
 
 # Model / resource stubs
 php artisan vendor:publish --tag=filament-blog-stubs

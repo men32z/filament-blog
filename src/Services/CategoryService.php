@@ -1,6 +1,6 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Services;
+namespace Men32z\FilamentBlog\Services;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;

@@ -11,7 +11,7 @@ use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Form as SchemaForm;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use YourVendor\FilamentBlog\Settings\BlogSettings;
+use Men32z\FilamentBlog\Settings\BlogSettings;
 
 class BlogSettingsPage extends Page
 {

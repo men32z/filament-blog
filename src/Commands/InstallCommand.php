@@ -1,6 +1,6 @@
 <?php
 
-namespace YourVendor\FilamentBlog\Commands;
+namespace Men32z\FilamentBlog\Commands;
 
 use Illuminate\Console\Command;
 
@@ -43,14 +43,6 @@ class InstallCommand extends Command
             '--tag'   => 'filament-blog-migrations',
             '--force' => $this->option('force'),
         ]);
-
-        // 3. Publish Inertia pages
-        $this->step('Publishing Inertia pages & components…');
-        $this->callSilently('vendor:publish', [
-            '--tag'   => 'filament-blog-pages',
-            '--force' => $this->option('force'),
-        ]);
-
         // 4. Run migrations
         if (!$this->option('skip-migrations')) {
             $this->step('Running migrations…');
@@ -82,7 +74,7 @@ class InstallCommand extends Command
         $this->newLine();
         $this->line('  2. Add BlogSettings to your settings.php discovered classes:');
         $this->line('');
-        $this->line("       'settings' => [\\YourVendor\\FilamentBlog\\Settings\\BlogSettings::class],");
+        $this->line("       'settings' => [\\Men32z\\FilamentBlog\\Settings\\BlogSettings::class],");
         $this->newLine();
         $this->line('  3. Configure the blog in config/filament-blog.php');
         $this->newLine();
