@@ -51,9 +51,14 @@
     .fb-article .fb-meta { margin-bottom: 1rem; }
     .fb-article h1 { color: var(--fb-primary); font-size: 2rem; font-weight: 700; margin: 0 0 1rem; line-height: 1.3; }
     .fb-excerpt { color: #666; font-size: 1.05rem; line-height: 1.7; margin: 0 0 2rem; padding-left: 1rem; border-left: 3px solid var(--fb-accent); }
+    /* Las reglas de .fb-content no dependen del CSS de la app: con el reset de Tailwind (preflight) las listas y párrafos perderían viñetas y márgenes */
     .fb-content { max-width: 720px; margin: 0 auto; font-size: .975rem; line-height: 1.8; }
-    .fb-content h2 { color: var(--fb-primary); font-size: 1.4rem; margin-top: 2rem; }
-    .fb-content h3 { color: var(--fb-primary); font-size: 1.15rem; margin-top: 1.5rem; }
+    .fb-content p { margin: 0 0 1rem; }
+    .fb-content ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 1rem; }
+    .fb-content ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 1rem; }
+    .fb-content li { margin-bottom: .25rem; }
+    .fb-content h2 { color: var(--fb-primary); font-size: 1.4rem; font-weight: 700; margin: 2rem 0 .75rem; }
+    .fb-content h3 { color: var(--fb-primary); font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 .5rem; }
     .fb-content a { color: var(--fb-accent); text-decoration: underline; }
     .fb-content img { max-width: 100%; height: auto; border-radius: 8px; }
     .fb-content blockquote { border-left: 3px solid var(--fb-accent); margin: 1.5rem 0; padding: .75rem 1.25rem; background: #fafaf7; color: #555; font-style: italic; }
